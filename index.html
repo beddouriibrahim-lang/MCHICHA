@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zgh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nchofo Wche Naje7?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #111827, #1f2937, #0f172a);
+      color: white;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 42px);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.45);
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      margin-bottom: 26px;
+      font-size: 15px;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: min(82vw, 360px);
+      height: min(82vw, 360px);
+      margin: 0 auto 24px;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 35px solid #fbbf24;
+      z-index: 5;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      border: 9px solid #f8fafc;
+      box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.65), 0 24px 50px rgba(0, 0, 0, 0.45);
+      transition: transform 5.2s cubic-bezier(0.12, 0.85, 0.15, 1);
+      background: conic-gradient(
+        #16a34a 0deg 45deg,
+        #dc2626 45deg 90deg,
+        #16a34a 90deg 135deg,
+        #dc2626 135deg 180deg,
+        #16a34a 180deg 225deg,
+        #dc2626 225deg 270deg,
+        #16a34a 270deg 315deg,
+        #dc2626 315deg 360deg
+      );
+    }
+
+    .wheel::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      width: 72px;
+      height: 72px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25), 0 5px 12px rgba(0, 0, 0, 0.35);
+      z-index: 4;
+    }
+
+    .label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 50%;
+      transform-origin: left center;
+      color: white;
+      font-weight: 900;
+      font-size: clamp(15px, 4vw, 25px);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      z-index: 3;
+      letter-spacing: 1px;
+    }
+
+    .label span {
+      display: inline-block;
+      transform: translateX(28px);
+    }
+
+    .l1 { transform: rotate(22.5deg); }
+    .l2 { transform: rotate(67.5deg); }
+    .l3 { transform: rotate(112.5deg); }
+    .l4 { transform: rotate(157.5deg); }
+    .l5 { transform: rotate(202.5deg); }
+    .l6 { transform: rotate(247.5deg); }
+    .l7 { transform: rotate(292.5deg); }
+    .l8 { transform: rotate(337.5deg); }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 15px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #111827;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.35);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px) scale(1.02); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .message {
+      min-height: 70px;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 19px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.45s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .success {
+      color: #86efac;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.18);
+    }
+
+    .fail {
+      color: #fca5a5;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
+    }
+
+    .shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>NCHOFO WCHE NAJE7 ?</h1>
+    <p class="subtitle">Dghya nchofo lmosta9bal... jarara katdour 😂</p>
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <div class="wheel" id="wheel">
+        <div class="label l1"><span>NAJE7</span></div>
+        <div class="label l2"><span>KHASSER</span></div>
+        <div class="label l3"><span>NAJE7</span></div>
+        <div class="label l4"><span>KHASSER</span></div>
+        <div class="label l5"><span>NAJE7</span></div>
+        <div class="label l6"><span>KHASSER</span></div>
+        <div class="label l7"><span>NAJE7</span></div>
+        <div class="label l8"><span>KHASSER</span></div>
+      </div>
+    </div>
+
+    <button class="btn" id="spinBtn">DOUR JARARA 🎡</button>
+
+    <div class="message" id="message"></div>
+  </main>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const btn = document.getElementById('spinBtn');
+    const message = document.getElementById('message');
+
+    let currentRotation = 0;
+
+    // Segments: 8 sections, each one is 45 degrees.
+    // We force first stop at NAJE7, then after a small pause it moves to KHASSER.
+    btn.addEventListener('click', () => {
+      btn.disabled = true;
+      message.className = 'message';
+      message.textContent = '';
+
+      // Random extra turns so it looks random.
+      const randomTurns = 5 + Math.floor(Math.random() * 4); // 5 to 8 turns
+
+      // Pointer is top. To land on NAJE7 choose center of a green segment.
+      const najahAngle = 360 - 22.5;
+      const khasserAngle = 360 - 67.5;
+
+      currentRotation += randomTurns * 360 + najahAngle;
+      wheel.style.transition = 'transform 5.2s cubic-bezier(0.12, 0.85, 0.15, 1)';
+      wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        message.textContent = 'Waaaw! Mniytek atnje7... 😍 Walakin nta mkt9rach hhh';
+        message.className = 'message success show';
+
+        // After it sits on NAJE7 a little, it goes to KHASSER.
+        setTimeout(() => {
+          message.className = 'message';
+
+          currentRotation += 45; // move from NAJE7 to KHASSER
+          wheel.style.transition = 'transform 1.8s cubic-bezier(0.3, 0, 0.15, 1)';
+          wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+          setTimeout(() => {
+            message.textContent = 'Hahaha safi... rja3 t9ra chwiya, rah jarara ma katghltch 😂📚';
+            message.className = 'message fail show shake';
+            btn.disabled = false;
+          }, 1900);
+        }, 1800);
+      }, 5300);
+    });
+  </script>
+</body>
+</html>
